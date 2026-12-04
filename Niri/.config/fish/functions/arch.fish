@@ -100,7 +100,7 @@ function arch --description 'Arch Linux helper commands'
 
         case mirror
             # refresh mirrorlist ranked by speed, needs reflector installed
-            sudo reflector --country Nepal,India,Singapore --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+            sudo reflector --country Nepal,India,Singapore,China,Tiawan, --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
             and echo "Mirrorlist updated."
 
         case history

@@ -1,255 +1,212 @@
-// -*- mode: jsonc -*-
+// Waybar config for niri
+// Icons: Nerd Font "Material Design" (md-*) only, looked up by name.
+// Font: "Open Sans" for text + "Symbols Nerd Font" fallback for icons (see style.css).
 {
-    // "layer": "top", // Waybar at top layer
-    // "position": "bottom", // Waybar position (top|bottom|left|right)
-    // "width": 1280, // Waybar width
-    "spacing": 4, // Gaps between modules (4px)
+    "spacing": 4,
     "position": "top",
     "margin": 0,
     "layer": "top",
     "exclusive": true,
 
-    // Choose the order of the modules
     "modules-left": [
         "custom/arch",
-	 "niri/workspaces",
+        "niri/workspaces",
         "custom/cava"
         // "custom/updates"
-        //"sway/mode",
-        //"sway/scratchpad"
+    ],
 
-    ],
-    
     "modules-center": [
-        "sway/window",
-	"clock"
+        //"niri/window",
+        "clock"
     ],
+
     "modules-right": [
         "custom/media",
         "custom/separator",
-        "mpd",
+       // "mpd",
         "pulseaudio",
-        //"network",
-	    "tray",
+        // "network",
+        "tray",
         "power-profiles-daemon",
         "cpu",
-        //"memory",
+        // "memory",
         "backlight",
-        //"keyboard-state",
-        //"sway/language",
-        "battery",
-        //"battery#bat2",
+        // "idle_inhibitor",
+        "custom/battery",
         "custom/notifications",
         "custom/power"
     ],
 
     "custom/arch": {
-        "format": " 󰣇 ",
+        "format": " <span size='113%'>󰣇</span> ",
         "tooltip": true,
         "tooltip-format": "Specs",
         "on-click": "foot --app-id footfloat"
-},
-
-    // Modules configuration
-"niri/workspaces": {
-    "format": "{index}: {icon}",
-    "format-icons": {
-      "active": "",
-      "default": ""
     },
-    "all-outputs": true,
-    "current-only": false,
-    "disable-click": false
-},
 
-
-
-
-    "keyboard-state": {
-        "numlock": true,
-        "capslock": true,
-        "format": "{name} {icon}",
+    "niri/workspaces": {
+        "format": "{index}: <span size='113%'>{icon}</span>",
         "format-icons": {
-            "locked": "",
-            "unlocked": ""
-        }
+            "active": "󰝥",
+            "default": "󰝦"
+        },
+        "all-outputs": true,
+        "current-only": false,
+        "disable-click": false
     },
-    "sway/mode": {
-        "format": "<span style=\"italic\">{}</span>"
+
+    "niri/window": {
+        "format": "{title}",
+        "max-length": 50,
+        "separate-outputs": true
     },
-    "sway/scratchpad": {
-        "format": "{icon} {count}",
-        "show-empty": false,
-        "format-icons": ["", ""],
-        "tooltip": true,
-        "tooltip-format": "{app}: {title}"
+
+    "clock": {
+        "timezone": "Asia/Kathmandu",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format": "{:%I:%M:%S %p  -  %A}",
+        "format-alt": "{:%Y-%m-%d}",
+        "interval": 1
     },
+
     "mpd": {
-        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}% ",
-        "format-disconnected": "Disconnected ",
-        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+        "format": "<span size='113%'>{stateIcon}</span>  {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ⸨{songPosition}|{queueLength}⸩ {volume}%",
+        "format-disconnected": "<span size='113%'>󰝛</span> Disconnected",
+        "format-stopped": "<span size='113%'>󰓛</span> {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped",
         "unknown-tag": "N/A",
         "interval": 5,
-        "consume-icons": {
-            "on": " "
-        },
+        "consume-icons": { "on": "<span size='113%'>󰈸</span> " },
         "random-icons": {
-            "off": "<span color=\"#f53c3c\"></span> ",
-            "on": " "
+            "off": "<span color=\"#f53c3c\"><span size='113%'>󰒞</span></span> ",
+            "on": "<span size='113%'>󰒝</span> "
         },
-        "repeat-icons": {
-            "on": " "
-        },
-        "single-icons": {
-            "on": "1 "
-        },
+        "repeat-icons": { "on": "<span size='113%'>󰑖</span> " },
+        "single-icons": { "on": "<span size='113%'>󰑘</span> " },
         "state-icons": {
-            "paused": "",
-            "playing": ""
+            "paused": "󰏤",
+            "playing": "󰐊"
         },
         "tooltip-format": "MPD (connected)",
         "tooltip-format-disconnected": "MPD (disconnected)"
     },
+
     "idle_inhibitor": {
-        "format": "{icon}",
+        "format": "<span size='113%'>{icon}</span>",
         "format-icons": {
-            "activated": "",
-            "deactivated": ""
+            "activated": "󰅶",
+            "deactivated": "󰾪"
         }
     },
-    "tray": {
-        // "icon-size": 21,
-        "spacing": 22
-        // "icons": {
-        //   "blueman": "bluetooth",
-        //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
-        // }
-    },
-     "clock": {
-    "timezone": "Asia/Kathmandu",
-    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-    "format": "{:%I:%M:%S %p  -  %A}",
-    "format-alt": "{:%Y-%m-%d}",
-    "interval": 1
-},
 
+    "tray": {
+        "spacing": 22,
+        "icon-size" : 18
+    },
 
     "cpu": {
-        "format": "{usage}% ",
+        "format": "<span size='113%'></span> {usage}%",
         "tooltip": false
     },
+
     "memory": {
-        "format": "{}% "
+        "format": "<span size='113%'>󰍛</span> {}%"
     },
+
     "backlight": {
-        // "device": "acpi_video1",
-        "format": "{percent}% {icon}",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
+        "format": "<span size='113%'>{icon}</span> {percent}%",
+        "format-icons": ["􀀁", "􀀂", "􀀃", "􀀄", "􀀅", "􀀆", "􀀇", "􀀈", "􀀉"],
+        "scroll-step": 5,
+        "tooltip": false
     },
-    "battery": {
-        "states": {
-            // "good": 95,
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{capacity}% {icon}",
-        "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
-        "format-alt": "{time} {icon}",
-        // "format-good": "", // An empty format will hide the module
-        // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
-    },
-    "battery#bat2": {
-        "bat": "BAT2"
-    },
+
+   
+     "custom/battery": {
+    "exec": "$HOME/.config/waybar/battery.sh",
+    "return-type": "json",
+    "interval": 1,
+    "format": "{}",
+    "tooltip": true
+},
+
     "power-profiles-daemon": {
-      "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-      "tooltip": true,
-      "format-icons": {
-        "default": "",
-        "performance": "",
-        "balanced": "",
-        "power-saver": ""
-      }
+        "format": "<span size='113%'>{icon}</span>",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "󰗑",
+            "performance": "󰉁",
+            "balanced": "󰗑",
+            "power-saver": "󰌪"
+        }
     },
-    
-"network": {
-	"format": "{ifname}",
-	"format-wifi": " ",
-	"format-ethernet": "󰌘",
-	"format-disconnected": "󰌙",
-	"tooltip-format": "{essid}  {signalStrength}%\n{ipaddr}  {bandwidthUpBits}  {bandwidthDownBits}",
-	"format-linked": " {ifname} (No IP)",
-	"tooltip-format-ethernet": "{ifname} 󰌘",
-	"tooltip-format-disconnected": "󰌙 Disconnected",
-	"max-length": 30,
-	"format-icons": [""],
-	"on-click": "iwgtk",
-    "on-click-right": "foot --app-id footfloat fish -ic 'nmtui; exec fish'",
-	"signal-strength": {
-		"bad": "#ff5555",      // red for weak
-		"medium": "#f1fa8c",   // yellow for mid
-		"good": "#50fa7b"      // green for strong
-	}
+
+    "network": {
+        "format": "{ifname}",
+        "format-wifi": "<span size='113%'>{icon}</span>",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+        "format-ethernet": "<span size='113%'>󰈀</span>",
+        "format-disconnected": "<span size='113%'>󰖪</span>",
+        "format-linked": "<span size='113%'>󰈀</span> {ifname} (No IP)",
+        "tooltip-format": "{essid}  {signalStrength}%\n{ipaddr}  ↑ {bandwidthUpBits}  ↓ {bandwidthDownBits}",
+        "tooltip-format-ethernet": "{ifname}",
+        "tooltip-format-disconnected": "Disconnected",
+        "max-length": 30,
+        "on-click": "iwgtk",
+        "on-click-right": "foot --app-id footfloat fish -ic 'nmtui; exec fish'"
+    },
+
+     "pulseaudio": {
+    "format": "<span size='113%'>{icon}</span>  {volume}%",
+    "format-bluetooth": "<span size='113%'>{icon}</span>  <span size='113%'>󰂰</span>  {volume}%  {format_source}",
+    "format-bluetooth-muted": "<span size='113%'>󰖁</span>  <span size='113%'>󰂰</span>  {format_source}",
+    "format-muted": "<span size='113%'>󰖁</span>  {format_source}",
+    "format-source": "<span size='113%'>󰍬</span>  {volume}%",
+    "format-source-muted": "<span size='113%'>󰍭</span>",
+    "format-icons": {
+        "headphone": "󰋋",
+        "hands-free": "󰋎",
+        "headset": "󰋎",
+        "phone": "󰄜",
+        "portable": "󰦢",
+        "car": "󰄋",
+        "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
 },
 
 
-  "pulseaudio": {
-    // "scroll-step": 1, // %, can be a float
-    "format": "{icon} {volume}%",
-    "format-bluetooth": "{volume}% {icon} {format_source}",
-    "format-bluetooth-muted": " {icon} {format_source}",
-    "format-muted": " {format_source}",
-    "format-source": "{volume}% ",
-    "format-source-muted": "",
-    "format-icons": {
-      "headphone": " ",
-      "hands-free": " ",
-      "headset": " ",
-      "phone": " ",
-      "portable": " ",
-      "car": " ",
-      "default": [
-        "",
-        "",
-        ""
-      ]
-    },
-        "on-click":"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "on-click-right":"pavucontrol"
-    },
 
     "custom/media": {
-    "format": "{icon} {text}",
-    "return-type": "json",
-    "max-length": 40,
-    "format-icons": {
-        "spotify": "",
-        "default": "🎜"
+        "format": "<span size='113%'>{icon}</span>  {text}",
+        "return-type": "json",
+        "max-length": 40,
+        "format-icons": {
+            "spotify": "󰓇",
+            "firefox": "󰈹",
+            "chromium": "󰊯",
+            "default": "󰝚"
+        },
+        "escape": true,
+        "exec": "$HOME/.config/waybar/mediaplayer.py",
+        "interval": 3,
+        "restart-interval": 10,
+        "on-click": "~/.config/waybar/mediaplayer-toggle.sh play-pause",
+        "on-click-right": "~/.config/waybar/mediaplayer-toggle.sh next"
     },
-    "escape": true,
-    "exec": "$HOME/.config/waybar/mediaplayer.py",
-    "interval": 3,
-    "restart-interval": 10,
-    "on-click": "~/.config/waybar/mediaplayer-toggle.sh play-pause",
-    "on-click-right": "~/.config/waybar/mediaplayer-toggle.sh next"
-},
 
     "custom/power": {
-        "format" : " ⏻ ",
-		"tooltip": false,
-		"on-click":"~/.config/wlogout/launch.sh"
-	
+        "format": " <span size='113%'>󰐥</span> ",
+        "tooltip": false,
+        "on-click": "~/.config/wlogout/launch.sh"
     },
-     // Separator module
+
     "custom/separator": {
         "format": "│",
         "tooltip": false
-        
     },
+
     "custom/cava": {
         "exec": "~/.config/waybar/cava.sh",
         "return-type": "json",
@@ -258,6 +215,7 @@
         "on-click": "foot --app-id footfloat cava",
         "tooltip": false
     },
+
     "custom/notifications": {
         "format": "{text}",
         "return-type": "json",
@@ -269,17 +227,15 @@
         "tooltip": true,
         "tooltip-format": "Click to open\nRight-click to toggle DND"
     },
+
     "custom/updates": {
-  "format": "{} {icon}",
-  "return-type": "json",
-  "format-icons": {
-    "has-updates": "󱍷",
-    "updated": "󰂪"
-  },
-  "exec-if": "which waybar-module-pacman-updates",
-  "exec": "waybar-module-pacman-updates --interval-seconds 5 --network-interval-seconds 300"
+        "format": "{} <span size='113%'>{icon}</span>",
+        "return-type": "json",
+        "format-icons": {
+            "has-updates": "󰚰",
+            "updated": "󰄬"
+        },
+        "exec-if": "which waybar-module-pacman-updates",
+        "exec": "waybar-module-pacman-updates --interval-seconds 5 --network-interval-seconds 300"
+    }
 }
-}
-
-
-

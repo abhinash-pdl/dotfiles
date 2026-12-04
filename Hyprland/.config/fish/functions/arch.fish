@@ -1,7 +1,7 @@
 function arch --description 'Arch Linux helper commands'
     switch "$argv[1]"
         case update
-            sudo pacman -Syu 
+            sudo pacman -Syu
 
         case install
             if test (count $argv) -lt 2
@@ -23,7 +23,7 @@ function arch --description 'Arch Linux helper commands'
                 echo "Falling back to paru..."
                 paru -S $packages
             else
-                sudo pacman -S $packages
+                sudo pacman -S  $packages
             end
 
         case remove
@@ -100,7 +100,7 @@ function arch --description 'Arch Linux helper commands'
 
         case mirror
             # refresh mirrorlist ranked by speed, needs reflector installed
-            sudo reflector --country Nepal,India,Singapore --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
+            sudo reflector --country Nepal,India,Singapore,China,Tiawan, --age 12 --protocol https --sort rate --save /etc/pacman.d/mirrorlist
             and echo "Mirrorlist updated."
 
         case history

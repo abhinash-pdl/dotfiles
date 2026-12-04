@@ -1,11 +1,11 @@
  *{
     border: none;
-    font-family: "Symbols Nerd Font" , "open sans" ;
-    font-weight: 700;
-     font-size: 12px;
+    font-family: "Open Sans","BrightnessIcons", "Symbols Nerd Font", sans-serif;
+    font-weight: 800;
+     font-size: 13px;
     color: #ffffff;
     border-radius: 20px;
-    margin: 1px;
+    margin: 2px;
 }
 
 
@@ -65,7 +65,6 @@ window#waybar {
 #memory,
 #temperature,
 #network,
-#pulseaudio,
 #custom-media,
 #tray,
 #mode,
@@ -75,6 +74,12 @@ window#waybar {
 #idle_inhibitor,
 #custom-notifications {
 padding: 0 10px;
+}
+#pulseaudio{
+	padding: 0 0 0 10px;
+}
+#pulseaudio:hover{
+	padding: 0 10px 0 10px;
 }
 
 #custom-arch:hover,
@@ -92,10 +97,12 @@ padding: 0 10px;
 #memory:hover,
 #custom-menu:hover,
 #idle_inhibitor:hover,
+#power-profiles-daemon:hover,
 #custom-notifications:hover {
 
 	background-color:rgba(0, 0, 0, 0.5);
 }
+
 
 #network {
     font-size: 14px;
@@ -138,9 +145,15 @@ padding: 0 10px;
 #temperature.critical {
     color: #cc3436;
 }
+#power-profiles-daemon:hover{
+	padding: 0 10px;
+}
 #power-profiles-daemon{
     margin-right :8px;
+    margin-left : 8px;
+    
 }
+
 /*-----Colors----*/
 /*
  *rgba(0,85,102,1),#005566 --> Indigo(dye)
@@ -150,7 +163,7 @@ padding: 0 10px;
  */
  #custom-media{
     font-size: 14px;
-    padding-top: 3px;
+    padding-top: 1px;
  }
 #custom-arch {
 	padding-left:2px;
@@ -176,3 +189,171 @@ padding: 0 10px;
     font-size: 14px;
     margin-left: 5px;
 } */
+
+
+/* ======================================
+   BATTERY MODULE
+   ====================================== */
+
+#custom-battery {
+    padding-left: 18px;
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 12px 12px;
+}
+
+/* ======================================
+   DISCHARGING - ADAWITA
+   ====================================== */
+
+#custom-battery.discharging.level-0 {
+    background-image: -gtk-icontheme("battery-level-0-symbolic");
+}
+
+#custom-battery.discharging.level-10 {
+    background-image: -gtk-icontheme("battery-level-10-symbolic");
+}
+
+#custom-battery.discharging.level-20 {
+    background-image: -gtk-icontheme("battery-level-20-symbolic");
+}
+
+#custom-battery.discharging.level-30 {
+    background-image: -gtk-icontheme("battery-level-30-symbolic");
+}
+
+#custom-battery.discharging.level-40 {
+    background-image: -gtk-icontheme("battery-level-40-symbolic");
+}
+
+#custom-battery.discharging.level-50 {
+    background-image: -gtk-icontheme("battery-level-50-symbolic");
+}
+
+#custom-battery.discharging.level-60 {
+    background-image: -gtk-icontheme("battery-level-60-symbolic");
+}
+
+#custom-battery.discharging.level-70 {
+    background-image: -gtk-icontheme("battery-level-70-symbolic");
+}
+
+#custom-battery.discharging.level-80 {
+    background-image: -gtk-icontheme("battery-level-80-symbolic");
+}
+
+#custom-battery.discharging.level-90 {
+    background-image: -gtk-icontheme("battery-level-90-symbolic");
+}
+
+#custom-battery.discharging.level-100 {
+    background-image: -gtk-icontheme("battery-full-symbolic");
+}
+
+/* ======================================
+   CHARGING - INTEGRATED LIGHTNING ICONS
+   ====================================== */
+
+#custom-battery.charging {
+    -gtk-icon-palette: success #9fbd91, warning #9fbd91, error #9fbd91;
+}
+
+#custom-battery.charging.level-0 {
+    background-image: -gtk-icontheme("battery-level-0-charging-symbolic");
+}
+
+#custom-battery.charging.level-10 {
+    background-image: -gtk-icontheme("battery-level-10-charging-symbolic");
+}
+
+#custom-battery.charging.level-20 {
+    background-image: -gtk-icontheme("battery-level-20-charging-symbolic");
+}
+
+#custom-battery.charging.level-30 {
+    background-image: -gtk-icontheme("battery-level-30-charging-symbolic");
+}
+
+#custom-battery.charging.level-40 {
+    background-image: -gtk-icontheme("battery-level-40-charging-symbolic");
+}
+
+#custom-battery.charging.level-50 {
+    background-image: -gtk-icontheme("battery-level-50-charging-symbolic");
+}
+
+#custom-battery.charging.level-60 {
+    background-image: -gtk-icontheme("battery-level-60-charging-symbolic");
+}
+
+#custom-battery.charging.level-70 {
+    background-image: -gtk-icontheme("battery-level-70-charging-symbolic");
+}
+
+#custom-battery.charging.level-80 {
+    background-image: -gtk-icontheme("battery-level-80-charging-symbolic");
+}
+
+#custom-battery.charging.level-90 {
+    background-image: -gtk-icontheme("battery-level-90-charging-symbolic");
+}
+
+#custom-battery.charging.level-100 {
+    background-image: -gtk-icontheme("battery-full-charging-symbolic");
+}
+
+/* ======================================
+   PLUGGED IN - DEFAULT COLOR
+   ====================================== */
+
+#custom-battery.plugged.level-0 {
+    background-image: -gtk-icontheme("battery-level-0-charging-symbolic");
+}
+
+#custom-battery.plugged.level-10 {
+    background-image: -gtk-icontheme("battery-level-10-charging-symbolic");
+}
+
+#custom-battery.plugged.level-20 {
+    background-image: -gtk-icontheme("battery-level-20-charging-symbolic");
+}
+
+#custom-battery.plugged.level-30 {
+    background-image: -gtk-icontheme("battery-level-30-charging-symbolic");
+}
+
+#custom-battery.plugged.level-40 {
+    background-image: -gtk-icontheme("battery-level-40-charging-symbolic");
+}
+
+#custom-battery.plugged.level-50 {
+    background-image: -gtk-icontheme("battery-level-50-charging-symbolic");
+}
+
+#custom-battery.plugged.level-60 {
+    background-image: -gtk-icontheme("battery-level-60-charging-symbolic");
+}
+
+#custom-battery.plugged.level-70 {
+    background-image: -gtk-icontheme("battery-level-70-charging-symbolic");
+}
+
+#custom-battery.plugged.level-80 {
+    background-image: -gtk-icontheme("battery-level-80-charging-symbolic");
+}
+
+#custom-battery.plugged.level-90 {
+    background-image: -gtk-icontheme("battery-level-90-charging-symbolic");
+}
+
+#custom-battery.plugged.level-100 {
+    background-image: -gtk-icontheme("battery-full-charging-symbolic");
+}
+
+/* ======================================
+   FULLY CHARGED
+   ====================================== */
+
+#custom-battery.full {
+    background-image: -gtk-icontheme("battery-full-symbolic");
+}
