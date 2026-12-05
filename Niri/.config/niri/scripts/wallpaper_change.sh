@@ -26,9 +26,8 @@ awww img "$path" \
   --transition-fps 60 \
   --transition-angle 30 &
 
-# set pywal colors for terminal/apps (waybar colors-waybar.css is read-only to prevent reloads)
-# -n = skip setting wallpaper, -e = skip reloading external programs
-(wal -i "$path" -n -e >/dev/null 2>&1 &)
+
+(wal -i "$path" -a 80 -n -e >/dev/null 2>&1 &)
 
 # optional: print selected wallpaper
 echo "[wallpaper_change] selected: $path"

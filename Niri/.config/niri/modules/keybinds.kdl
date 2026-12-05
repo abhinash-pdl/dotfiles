@@ -15,7 +15,7 @@ binds {
     Ctrl+Alt+Delete { spawn-sh "if uwsm check is-active >/dev/null 2>&1; then uwsm stop; else niri msg action quit; fi"; }
 
     // ---- Window Actions -----------------------------------------------------
-    Mod+Q { spawn-sh "~/.config/niri/scripts/whatsapp-control.sh hide"; }// includes { close-window; } action
+    Mod+Q { close-window; }
     Mod+P { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
@@ -33,7 +33,7 @@ binds {
     Mod+Ctrl+WheelScrollUp   { set-window-height "+5%"; }
 
     Mod+Ctrl+F { expand-column-to-available-width; }
-    Mod+C      { center-column; }
+    Mod+Alt+C      { center-column; }
     Mod+Ctrl+C { center-visible-columns; }
    // Mod+M      { maximize-window-to-edges; }
     Mod+M      { maximize-column; }
@@ -101,9 +101,9 @@ binds {
     Mod+Ctrl+WheelScrollLeft  { move-column-left; }
 
     // Workspaces
-    Mod+1 { focus-workspace "browser"; }
-    Mod+2 { focus-workspace "vscode"; }
-    Mod+3 { focus-workspace "general"; }
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
     Mod+4 { focus-workspace 4; }
     Mod+5 { focus-workspace 5; }
     Mod+6 { focus-workspace 6; }
@@ -112,9 +112,9 @@ binds {
     Mod+9 { focus-workspace 9; }
     Mod+0 { focus-workspace 10; }
 
-    Mod+Shift+1 { move-column-to-workspace "browser"; }
-    Mod+Shift+2 { move-column-to-workspace "vscode"; }
-    Mod+Shift+3 { move-column-to-workspace "general"; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 2; }
     Mod+Shift+4 { move-column-to-workspace 4; }
     Mod+Shift+5 { move-column-to-workspace 5; }
     Mod+Shift+6 { move-column-to-workspace 6; }
@@ -124,7 +124,6 @@ binds {
     Mod+Shift+0 { move-column-to-workspace 10; }
 
     Mod+Tab { focus-workspace-previous; }
-    Mod+Shift+Space hotkey-overlay-title="Special workspace" { focus-workspace "special"; }
     Alt+Tab         { focus-column-right; }
     Alt+Shift+Tab   { focus-column-left; }
 
@@ -135,15 +134,18 @@ binds {
     Mod+Space hotkey-overlay-title="Open menu: Rofi" { spawn-sh "rofi -show drun"; }
     Mod+A hotkey-overlay-title="Open App Launcher: vicinae" { spawn-sh "vicinae toggle"; }
     Mod+B hotkey-overlay-title="Open Browser: firefox" { spawn-sh "firefox"; }
-    Mod+Alt+B hotkey-overlay-title="Open Secondary Browser: chrome" { spawn-sh "firefox --enable-features=TouchpadOverscrollHistoryNavigation"; }
-    Mod+E hotkey-overlay-title="File Manager: Thunar" { spawn-sh "thunar"; }
+    Mod+Alt+B hotkey-overlay-title="Open Secondary Browser: chromium" { spawn-sh "chromium --enable-features=TouchpadOverscrollHistoryNavigation"; }
+    Mod+Shift+B hotkey-overlay-title="Open Private Window: firefox" { spawn-sh "firefox --private-window" ;}
+    Mod+E hotkey-overlay-title="File Manager: thunar" { spawn-sh "thunar"; }
     Mod+Alt+E hotkey-overlay-title="File Manager: Yazi" { spawn-sh "yazi"; }
-    Mod+Alt+C { spawn-sh "code"; }
-    Mod+Alt+M { spawn-sh "spotify-launcher"; }
+    Mod+C { spawn-sh "zeditor"; }
+    Mod+Alt+M { spawn-sh "pear-desktop"; }
     Mod+Shift+M { spawn-sh "foot --app-id footfloat cava"; }
     Mod+Shift+T { spawn-sh "foot --app-id footfloat1 tty-clock -c -C 2"; }
     Mod+D { spawn-sh "vesktop"; }
-    Mod+W hotkey-overlay-title="Toggle WhatsApp" { spawn-sh "~/.config/niri/scripts/whatsapp-control.sh toggle"; }
+    Mod+W hotkey-overlay-title="Toggle WhatsApp" { spawn-sh "whatsapp-desktop --toggle"; }
+
+
 
     // ---- Utility & Media ----------------------------------------------------
     Mod+Shift+Q hotkey-overlay-title="Lock Screen: gtklock" { spawn-sh "gtklock"; }
@@ -167,12 +169,12 @@ binds {
     Mod+Shift+Ctrl+Alt+R hotkey-overlay-title="Record screen (with sound)" { spawn-sh "~/.config/niri/scripts/record.sh --fullscreen-sound"; }
 
     // Hardware / Media Keys
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "raise" "--max-volume" "125";}
+    XF86AudioLowerVolume allow-when-locked=true { spawn "swayosd-client" "--output-volume" "lower" "--max-volume" "125"; }
     XF86AudioMute        allow-when-locked=true { spawn "swayosd-client" "--output-volume" "mute-toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn "swayosd-client" "--input-volume"  "mute-toggle"; }
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "swayosd-client" "--brightness" "raise"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightness" "lower"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "swayosd-client" "--brightness" "raise" ;}
+    XF86MonBrightnessDown allow-when-locked=true { spawn "swayosd-client" "--brightness" "lower" "--min-brightness" "1"; }
 
     XF86PowerOff allow-when-locked=true { spawn-sh "~/.config/wlogout/launch.sh"; }
     XF86AudioNext  allow-when-locked=true { spawn-sh "playerctl next"; }

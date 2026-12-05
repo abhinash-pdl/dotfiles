@@ -25,16 +25,15 @@ window-rule {
 // Web browsers & documentation app workspace
 window-rule {
     match app-id=r#"^(firefox|google-chrome|obsidian)$"#
-   // open-maximized true
-    open-on-workspace "browser"
+    open-maximized true
 }
 
 // Development workspace
 window-rule {
-    match app-id=r#"^code$"#
+    match app-id=r#"^dev\.zed\.Zed$"#
     open-maximized true
-    open-on-workspace "vscode"
 }
+
 
 // Firefox Picture-in-Picture
 window-rule {
@@ -48,6 +47,7 @@ window-rule {
 
 // Standard file pickers, dialogs & configuration windows
 window-rule {
+    exclude app-id=r#"^(firefox|google-chrome|chromium)$"#
     match title=r#".*(Open|Save|Select|File|Folder).*"#
     match title=r#".*(Dialog|Properties|Preferences|Settings|Rename|Confirm).*"#
     open-floating true
@@ -83,8 +83,14 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"Bitwarden"# title=r#".*unlock.*"#
+    match app-id=r#"Bitwarden"# title=r#"(?i).*unlock.*"#
     open-floating true
+    default-column-width { fixed 1200; }
+}
+window-rule {
+    match app-id=r#"Bitwarden"#
+    open-floating true
+    default-column-width { fixed 1200; }
 }
 
 // -----------------------------------------------------------------------------
@@ -137,12 +143,22 @@ window-rule {
     open-floating true
     default-column-width { fixed 400; }
 }
+window-rule {
+    match app-id=r#"foot"#
+    opacity 1.0
+}
+
 
 // WhatsApp Desktop
 window-rule {
-    match app-id=r#"^WhatsApp Desktop$"#
+    match app-id=r#"^(whatsapp-desktop|WhatsApp Desktop)$"#
     open-floating true
-    default-column-width { fixed 1200; }
+    default-window-height {
+        fixed 740
+    }
+    default-column-width {
+        fixed 1200
+    }
 }
 
 // -----------------------------------------------------------------------------
@@ -161,4 +177,3 @@ window-rule {
     match app-id=r#"^(swaync-control-center)$"#
     opacity 0.8
 }
-

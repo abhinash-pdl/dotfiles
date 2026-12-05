@@ -8,14 +8,15 @@
 spawn-at-startup "uwsm" "finalize"
 
 
+
 // 3. System Services & UI
 spawn-at-startup "swaylock"
 spawn-at-startup "~/.config/hypr/additional/wallpaper_random.sh"
 spawn-at-startup "waybar"
 spawn-at-startup "swaync"
 spawn-at-startup "swayosd-server"
-spawn-at-startup "kanshi"
-spawn-at-startup "nm-applet" "--indicator"
+//spawn-at-startup "kanshi"
+//spawn-at-startup "sh" "-c" "sleep 5 && rnetapplet"
 
 spawn-at-startup "sway-audio-idle-inhibit"
 spawn-at-startup "swayidle" "-w" \
@@ -36,6 +37,5 @@ spawn-at-startup "systemctl" "--user" "--no-block" "start" "gammastep"
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 
 // 7. Delayed Startup
-spawn-at-startup "sh" "-c" "sleep 3 && kdeconnect-indicator"
-
-
+spawn-at-startup "sh" "-c" "kdeconnect-indicator"
+spawn-at-startup "sh" "-c" "sleep 5 && whatsapp-desktop --hidden"

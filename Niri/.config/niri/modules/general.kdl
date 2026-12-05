@@ -35,13 +35,12 @@ input {
     touchpad {
         tap
         natural-scroll
-        dwt 
+        dwt
         accel-speed 0.8 // Reduced slightly to prevent twitchy overshooting
         accel-profile "adaptive"
         scroll-factor 2.5
     }
     touch {
-        off
 	}
 
     mouse {
@@ -65,7 +64,7 @@ layout {
         left 1
         right 1
     }
-    
+
     center-focused-column "on-overflow"
     background-color "transparent"
 
@@ -80,7 +79,7 @@ layout {
 
     focus-ring {
         width 1
-        active-gradient from="#ffffffff" to="#00000000" angle=45 
+        active-gradient from="#ffffffff" to="#00000000" angle=45
         inactive-color "#595959aa"
     }
 
@@ -148,14 +147,3 @@ animations {
         curve "ease-out-quad"
     }
 }
-
-// ----------------------------------------------------------------------------
-// WORKSPACE DEFINITIONS
-// ----------------------------------------------------------------------------
-
-workspace "browser"
-workspace "vscode"
-workspace "general"
-workspace "special"
-
-

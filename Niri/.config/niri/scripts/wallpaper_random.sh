@@ -30,24 +30,22 @@ random_wallpaper() {
 
 set_wallpaper() {
   local path="$1"
-  
+
   # ensure awww daemon is running
   if ! pgrep -x awww-daemon >/dev/null; then
     awww-daemon &
     sleep 0.5
   fi
-  
-  # set wallpaper with awww (doesn't use Hyprland IPC, no Waybar interference)
+
   awww img "$path" \
     --transition-type wipe \
     --transition-duration 1.5 \
     --transition-fps 60 \
     --transition-angle 30 &
-  
-  # set pywal colors for terminal/apps (waybar colors-waybar.css is read-only to prevent reloads)
-  # -n = skip setting wallpaper, -e = skip reloading external programs
-  (wal -i "$path" -n -e >/dev/null 2>&1 &)
-  
+
+
+  (wal -i "$path" -a 80 -n -e >/dev/null 2>&1 &)
+
   echo "[wallpaper_random] selected: $path"
 }
 
