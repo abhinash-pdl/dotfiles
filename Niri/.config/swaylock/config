@@ -1,0 +1,47 @@
+# ~/.config/swaylock/config
+# Requires swaylock-effects-improved (AUR: swaylock-effects-improved-git)
+
+# BACKGROUND — matches: background { path, blur_passes = 3 }
+image=/home/avinas/Pictures/wallpapers/jpg.webp
+effect-blur=7x3
+
+# GENERAL — matches: general { grace=0, ignore_empty_input, hide_cursor }
+grace=0
+ignore-empty-password
+# no hide-cursor equivalent — swaylock never draws a cursor image itself
+
+# CLOCK — matches: DATE + TIME labels
+clock
+timestr=%-I:%M
+datestr=%A, %B %d
+text-color=cdd6f4
+
+# INDICATOR — matches: input-field { dots, colors, fail behavior }
+# Note: swaylock's indicator is a fixed circle, not a repositionable
+# rectangular box like hyprlock's input-field — closest equivalent below.
+indicator
+indicator-idle-visible
+indicator-radius=90
+indicator-thickness=6
+
+ring-color=00000000
+ring-clear-color=00000000
+ring-ver-color=6c7086
+ring-wrong-color=f38ba8
+
+inside-color=00000033
+inside-clear-color=00000033
+inside-ver-color=00000033
+inside-wrong-color=00000033
+
+line-color=00000000
+separator-color=00000000
+
+text-clear-color=cdd6f4
+text-ver-color=cdd6f4
+text-wrong-color=f38ba8
+key-hl-color=6c7086
+
+font=JetBrains Mono
+font-size=22
+
