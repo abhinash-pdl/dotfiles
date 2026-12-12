@@ -2,7 +2,7 @@
 // Icons: Nerd Font "Material Design" (md-*) only, looked up by name.
 // Font: "Open Sans" for text + "Symbols Nerd Font" fallback for icons (see style.css).
 {
-    "spacing": 4,
+    "spacing": 2,
     "position": "top",
     "margin": 0,
     "layer": "top",
@@ -17,20 +17,25 @@
 
     "modules-center": [
         //"niri/window",
-        "clock"
+        "clock",
+        "clock#compact"
     ],
 
     "modules-right": [
         "custom/media",
+        "custom/media#mediaicon",
         "custom/separator",
        // "mpd",
         "pulseaudio",
+        "pulseaudio#icon",
         // "network",
         "tray",
         "power-profiles-daemon",
         "cpu",
+        "cpu#icon",
         // "memory",
         "backlight",
+        "backlight#icon",
         // "idle_inhibitor",
         "custom/battery",
         "custom/notifications",
@@ -67,6 +72,14 @@
         "format": "{:%I:%M:%S %p  -  %A}",
         "format-alt": "{:%Y-%m-%d}",
         "interval": 1
+    },
+
+    // Short clock, only shown when the bar is vertical (see style.css).
+    "clock#compact": {
+        "timezone": "Asia/Kathmandu",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format": "{:%H:%M}",
+        "interval": 10
     },
 
     "mpd": {
@@ -108,6 +121,13 @@
         "tooltip": false
     },
 
+    // Icon only, used by the vertical bar (see style.css). Hover shows usage.
+    "cpu#icon": {
+        "format": "<span size='113%'></span>",
+        "tooltip": true,
+        "tooltip-format": "CPU usage: {usage}%"
+    },
+
     "memory": {
         "format": "<span size='113%'>󰍛</span> {}%"
     },
@@ -119,7 +139,16 @@
         "tooltip": false
     },
 
-   
+    // Icon only, used by the vertical bar (see style.css). Hover shows percent.
+    "backlight#icon": {
+        "format": "<span size='113%'>{icon}</span>",
+        "format-icons": ["􀀁", "􀀂", "􀀃", "􀀄", "􀀅", "􀀆", "􀀇", "􀀈", "􀀉"],
+        "scroll-step": 5,
+        "tooltip": true,
+        "tooltip-format": "Backlight: {percent}%"
+    },
+
+
      "custom/battery": {
     "exec": "$HOME/.config/waybar/battery.sh",
     "return-type": "json",
@@ -176,6 +205,30 @@
     "on-click-right": "pavucontrol"
 },
 
+    // Icon only, used by the vertical bar (see style.css). Hover shows volume.
+    "pulseaudio#icon": {
+        "format": "<span size='113%'>{icon}</span>",
+        "format-muted": "<span size='113%'>󰖁</span>",
+        "format-bluetooth": "<span size='113%'>{icon}</span>",
+        "format-bluetooth-muted": "<span size='113%'>󰖁</span>",
+        "format-source": "<span size='113%'>󰍬</span>",
+        "format-source-muted": "<span size='113%'>󰍭</span>",
+        "format-icons": {
+            "headphone": "󰋋",
+            "hands-free": "󰋎",
+            "headset": "󰋎",
+            "phone": "󰄜",
+            "portable": "󰦢",
+            "car": "󰄋",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "scroll-step": 5,
+        "tooltip": true,
+        "tooltip-format": "Volume: {volume}%",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+
 
 
     "custom/media": {
@@ -192,6 +245,24 @@
         "exec": "$HOME/.config/waybar/mediaplayer.py",
         "interval": 3,
         "restart-interval": 10,
+        "on-click": "~/.config/waybar/mediaplayer-toggle.sh play-pause",
+        "on-click-right": "~/.config/waybar/mediaplayer-toggle.sh next"
+    },
+
+    // Icon-only media, only shown when the bar is vertical (see style.css).
+    "custom/media#mediaicon": {
+        "format": "<span size='113%'>{icon}</span>",
+        "return-type": "json",
+        "format-icons": {
+            "spotify": "󰓇",
+            "firefox": "󰈹",
+            "chromium": "󰊯",
+            "default": "󰝚"
+        },
+        "exec": "$HOME/.config/waybar/mediaplayer.py",
+        "interval": 3,
+        "restart-interval": 10,
+        "tooltip": true,
         "on-click": "~/.config/waybar/mediaplayer-toggle.sh play-pause",
         "on-click-right": "~/.config/waybar/mediaplayer-toggle.sh next"
     },
@@ -220,12 +291,12 @@
         "format": "{text}",
         "return-type": "json",
         "exec": "~/.config/waybar/get-notifications.sh",
-        "exec-on-event": false,
+        "exec-on-event": true,
         "interval": 3,
-        "on-click": "swaync-client -op",
-        "on-click-right": "swaync-client -D",
+        "on-click": "swaync-client -t",
+        "on-click-right": "swaync-client -d",
         "tooltip": true,
-        "tooltip-format": "Click to open\nRight-click to toggle DND"
+        "tooltip-format": "Click to toggle panel\nRight-click to toggle DND"
     },
 
     "custom/updates": {

@@ -76,10 +76,7 @@ window#waybar {
 padding: 0 10px;
 }
 #pulseaudio{
-	padding: 0 0 0 10px;
-}
-#pulseaudio:hover{
-	padding: 0 10px 0 10px;
+	padding: 0 10px;
 }
 
 #custom-arch:hover,
@@ -145,13 +142,10 @@ padding: 0 10px;
 #temperature.critical {
     color: #cc3436;
 }
-#power-profiles-daemon:hover{
-	padding: 0 10px;
-}
 #power-profiles-daemon{
-    margin-right :8px;
-    margin-left : 8px;
-    
+    margin-right: 8px;
+    margin-left: 8px;
+    padding: 0 10px;
 }
 
 /*-----Colors----*/
@@ -356,4 +350,215 @@ padding: 0 10px;
 
 #custom-battery.full {
     background-image: -gtk-icontheme("battery-full-symbolic");
+}
+
+/* ======================================
+   VERTICAL BAR (position: left / right)
+   Horizontal padding/margins tuned for a
+   top bar make a vertical bar too wide.
+   ====================================== */
+
+/* The global `* { margin: 2px; }` above adds 4px of width to every
+   nested widget, which a vertical bar cannot afford. Remove it inside a
+   vertical bar; the per-module margins below re-add only a slim one. */
+window#waybar.left *,
+window#waybar.right * {
+    margin: 0;
+}
+
+window#waybar.left,
+window#waybar.right {
+    border-radius: 16px;
+}
+
+window#waybar.left .modules-left,
+window#waybar.left .modules-center,
+window#waybar.left .modules-right,
+window#waybar.right .modules-left,
+window#waybar.right .modules-center,
+window#waybar.right .modules-right {
+    border: none;
+    margin: 0;
+}
+
+/* Every module becomes a row: kill the horizontal padding, keep a slim
+   vertical rhythm instead. */
+window#waybar.left .modules-left > *,
+window#waybar.left .modules-center > *,
+window#waybar.left .modules-right > *,
+window#waybar.right .modules-left > *,
+window#waybar.right .modules-center > *,
+window#waybar.right .modules-right > * {
+    margin: 1px 0;
+    padding: 2px 6px;
+    border-radius: 12px;
+}
+
+/* Undo the horizontal-bar special cases inside a vertical bar. */
+window#waybar.left #custom-arch,
+window#waybar.right #custom-arch {
+    margin: 1px 0;
+    padding: 2px 6px;
+}
+
+window#waybar.left #custom-cava,
+window#waybar.right #custom-cava {
+    margin: 0;
+    padding: 2px 4px;
+}
+
+window#waybar.left #pulseaudio,
+window#waybar.right #pulseaudio {
+    margin: 1px 0;
+    padding: 2px 6px;
+}
+
+window#waybar.left #power-profiles-daemon,
+window#waybar.right #power-profiles-daemon {
+    margin: 1px 0;
+    padding: 2px 6px;
+}
+
+window#waybar.left #workspaces,
+window#waybar.right #workspaces {
+    margin: 0;
+    padding: 2px 0;
+}
+
+window#waybar.left #workspaces button,
+window#waybar.right #workspaces button {
+    margin: 1px 0;
+    min-width: 0;
+}
+
+window#waybar.left #custom-notifications,
+window#waybar.left #custom-power,
+window#waybar.right #custom-notifications,
+window#waybar.right #custom-power {
+    margin: 1px 0;
+    padding: 2px 6px;
+}
+
+/* These two set the bar width, so trim them a little vertically.
+   The full clock is hidden on a vertical bar and the compact clock is hidden
+   on a horizontal one; font-size 0 collapses the label (GTK has no
+   display: none). */
+window#waybar.left #clock,
+window#waybar.right #clock {
+    font-size: 0px;
+    min-width: 0px;
+    min-height: 0px;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar.top #clock.compact,
+window#waybar.bottom #clock.compact {
+    font-size: 0px;
+    min-width: 0px;
+    min-height: 0px;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar.left #clock.compact,
+window#waybar.right #clock.compact {
+    font-size: 13px;
+    padding: 2px 4px;
+}
+
+/* The inner label/box of every module (class .module) carries the old
+   horizontal padding too; strip it on a vertical bar. */
+window#waybar.left .module,
+window#waybar.right .module {
+    margin: 1px 0;
+    padding: 2px 4px;
+}
+
+/* The icon+number modules (CPU, backlight, volume) switch to icon-only
+   variants in a vertical bar; their percentage lives in the hover tooltip.
+   The originals are collapsed here (font-size 0, no padding). */
+window#waybar.left #cpu,
+window#waybar.left #backlight,
+window#waybar.left #pulseaudio,
+window#waybar.right #cpu,
+window#waybar.right #backlight,
+window#waybar.right #pulseaudio {
+    font-size: 0px;
+    min-width: 0px;
+    min-height: 0px;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar.left #cpu.icon,
+window#waybar.left #backlight.icon,
+window#waybar.left #pulseaudio.icon,
+window#waybar.right #cpu.icon,
+window#waybar.right #backlight.icon,
+window#waybar.right #pulseaudio.icon {
+    font-size: 13px;
+    padding: 2px 6px;
+}
+
+window#waybar.left #tray,
+window#waybar.right #tray {
+    padding: 2px 2px;
+}
+
+/* Battery shows only its level icon in a vertical bar; the percentage moves
+   to the hover tooltip. font-size: 0 hides the number but keeps the label
+   (and its level classes, which draw the background icon); min-height keeps
+   room for that 12px icon. */
+window#waybar.left #custom-battery,
+window#waybar.right #custom-battery {
+    font-size: 0px;
+    min-height: 16px;
+    margin: 1px 0;
+    padding: 2px 4px 2px 18px;
+    background-position: 3px center;
+}
+
+/* Icon-only variants are hidden in the horizontal bar. */
+window#waybar.top #cpu.icon,
+window#waybar.top #backlight.icon,
+window#waybar.top #pulseaudio.icon,
+window#waybar.bottom #cpu.icon,
+window#waybar.bottom #backlight.icon,
+window#waybar.bottom #pulseaudio.icon {
+    font-size: 0px;
+    min-width: 0px;
+    min-height: 0px;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar.left #custom-cava,
+window#waybar.right #custom-cava {
+    font-size: 12px;
+}
+
+/* Media: full title in horizontal bars, icon-only in vertical bars. */
+window#waybar.left #custom-media,
+window#waybar.right #custom-media {
+    font-size: 0px;
+    min-width: 0px;
+    min-height: 0px;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar.top #custom-media.mediaicon,
+window#waybar.bottom #custom-media.mediaicon {
+    font-size: 0px;
+    min-width: 0px;
+    min-height: 0px;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar.left #custom-media.mediaicon,
+window#waybar.right #custom-media.mediaicon {
+    font-size: 14px;
+    padding: 2px 6px;
 }
