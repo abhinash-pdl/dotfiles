@@ -4,6 +4,7 @@
 {
     "spacing": 2,
     "position": "top",
+    "height": 32,
     "margin": 0,
     "layer": "top",
     "exclusive": true,
@@ -134,7 +135,15 @@
 
     "backlight": {
         "format": "<span size='113%'>{icon}</span> {percent}%",
-        "format-icons": ["􀀁", "􀀂", "􀀃", "􀀄", "􀀅", "􀀆", "􀀇", "􀀈", "􀀉"],
+        "format-icons": [
+            {"icon": "􀄁", "max": 0},
+            {"icon": "􀄂", "max": 10},
+            {"icon": "􀄃", "max": 30},
+            {"icon": "􀄄", "max": 50},
+            {"icon": "􀄅", "max": 70},
+            {"icon": "􀄆", "max": 80},
+            {"icon": "􀄇", "max": 100}
+        ],
         "scroll-step": 5,
         "tooltip": false
     },
@@ -142,7 +151,15 @@
     // Icon only, used by the vertical bar (see style.css). Hover shows percent.
     "backlight#icon": {
         "format": "<span size='113%'>{icon}</span>",
-        "format-icons": ["􀀁", "􀀂", "􀀃", "􀀄", "􀀅", "􀀆", "􀀇", "􀀈", "􀀉"],
+        "format-icons": [
+            {"icon": "􀄁", "max": 0},
+            {"icon": "􀄂", "max": 10},
+            {"icon": "􀄃", "max": 30},
+            {"icon": "􀄄", "max": 50},
+            {"icon": "􀄅", "max": 70},
+            {"icon": "􀄆", "max": 80},
+            {"icon": "􀄇", "max": 100}
+        ],
         "scroll-step": 5,
         "tooltip": true,
         "tooltip-format": "Backlight: {percent}%"

@@ -1,11 +1,13 @@
  *{
     border: none;
-    font-family: "Open Sans","BrightnessIcons", "Symbols Nerd Font", sans-serif;
+    font-family: "Open Sans","BulbRays", "Symbols Nerd Font", sans-serif;
     font-weight: 800;
      font-size: 13px;
     color: #ffffff;
     border-radius: 20px;
-    margin: 2px;
+    margin: 1px 2px;
+    min-height: 0;
+    min-width: 0;
 }
 
 
@@ -24,24 +26,24 @@ window#waybar {
 
 
 .modules-center {
-	background-color: rgba(0,0,0,0.3);
-    margin: 2px 0 0 0;
+    background-color: rgba(0,0,0,0.3);
+    margin: 1px 2px;
 }
 #workspaces {
-    margin-right:0;
-	padding-right: 0;
-	background-color: rgba(0,0,0,0.3);
+    margin: 1px 2px;
+    padding: 0;
+    background-color: rgba(0,0,0,0.3);
 }
 /*-----modules indv----*/
 #workspaces button {
-  color: #babbf1;
-  padding: 0.1rem;
-  background: transparent;
-  transition: all 0.2s ease-in-out;
-  border: none;
-  outline: none;
-  min-height: 0;
-  box-shadow: none;
+    color: #babbf1;
+    padding: 0 8px;
+    margin: 0;
+    background: transparent;
+    transition: background 0.2s ease-in-out, color 0.2s ease-in-out;
+    border: none;
+    outline: none;
+    box-shadow: none;
 }
 
 #workspaces button.active {
@@ -72,11 +74,10 @@ window#waybar {
 #backlight,
 #custom-menu,
 #idle_inhibitor,
-#custom-notifications {
-padding: 0 10px;
-}
-#pulseaudio{
-	padding: 0 10px;
+#custom-notifications,
+#pulseaudio {
+    padding: 0 10px;
+    margin: 1px 2px;
 }
 
 #custom-arch:hover,
@@ -110,18 +111,12 @@ padding: 0 10px;
     font-weight: bold;
 }
 #custom-notifications {
-    background-color: rgba(0,0,0,0);
     border-radius: 100px;
-    margin: 1px 2px;
-    padding: 0 10px 0 8px;
-    font-size: 14px;
 }
 #custom-power {
-    background-color: rgba(0,0,0,0);
     border-radius: 100px;
-    margin: 1px 0;
-    padding: 0 5px 0 4px;
-    font-size: 14px;
+    padding: 0 8px;
+    font-size: 13px;
 }
 /*-----Indicators----*/
 #idle_inhibitor.activated {
@@ -143,8 +138,7 @@ padding: 0 10px;
     color: #cc3436;
 }
 #power-profiles-daemon{
-    margin-right: 8px;
-    margin-left: 8px;
+    margin: 2px 8px;
     padding: 0 10px;
 }
 
@@ -156,25 +150,21 @@ padding: 0 10px;
  *
  */
  #custom-media{
-    font-size: 14px;
-    padding-top: 1px;
+    font-size: 13px;
  }
 #custom-arch {
-	padding-left:2px;
-	padding-right:4px;
-	padding-top:0;
-	padding-bottom:0;
-	margin-left: 5px;
-	background-color: rgba(0,0,0,0.3);
-	border-radius:20px;
-    font-size: 11px;
+    padding: 0 10px;
+    margin: 1px 2px;
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 20px;
+    font-size: 13px;
 }
 #custom-cava{
     border:0.1px solid;
-	background-color: rgba(0,0,0,0.3);
-    padding: 0 10px 0 10px;
-    font-size: 16px;
-    margin-left: 0;
+    background-color: rgba(0,0,0,0.3);
+    padding: 0 10px;
+    margin: 2px;
+    font-size: 13px;
 }
 /* #custom-updates{
     border:0.1px solid;
