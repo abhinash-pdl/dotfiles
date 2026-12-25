@@ -11,6 +11,7 @@ spawn-at-startup "uwsm" "finalize"
 
 // 3. System Services & UI
 spawn-at-startup "swaylock"
+spawn-at-startup "awww-daemon"
 spawn-at-startup "~/.config/hypr/additional/wallpaper_random.sh"
 spawn-at-startup "waybar"
 spawn-at-startup "swaync"
@@ -31,6 +32,8 @@ spawn-at-startup "swayidle" "-w" \
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 spawn-at-startup "systemctl" "--user" "--no-block" "start" "gammastep"
+spawn-at-startup "copyq" "--start-server"
+spawn-at-startup "copyq" "hide"
 //spawn-at-startup "systemctl" "--user" "--no-block" "start" "poweralertd.service"
 
 // 6. Polkit Authentication (Use standard GTK polkit instead of Hyprland IPC polkit)
@@ -39,3 +42,7 @@ spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 // 7. Delayed Startup
 spawn-at-startup "sh" "-c" "kdeconnect-indicator"
 spawn-at-startup "sh" "-c" "sleep 5 && whatsapp-desktop --hidden"
+
+// 8. HDMI auto-mirror (GNOME-like): fullscreen-mirror the laptop to
+// an external display on plug-in, stop on unplug (single instance)
+spawn-at-startup "sh" "-c" "exec $HOME/.config/niri/scripts/wl-mirror-menu --watch-hdmi"

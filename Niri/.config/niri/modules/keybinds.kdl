@@ -131,8 +131,7 @@ binds {
     Mod+Return hotkey-overlay-title="Open Terminal: foot" { spawn-sh "foot"; }
     Ctrl+L hotkey-overlay-title="lock screen" {spawn-sh "swaylock";}
     Mod+Alt+Return hotkey-overlay-title="Open Terminal: kitty" { spawn-sh "kitty"; }
-    Mod+Space hotkey-overlay-title="Open menu: Rofi" { spawn-sh "rofi -show drun"; }
-    Mod+A hotkey-overlay-title="Open App Launcher: vicinae" { spawn-sh "vicinae toggle"; }
+    Mod+Space hotkey-overlay-title="Open menu: Rofi" repeat=false { spawn "sh" "-c" "pkill -x rofi || rofi -show combi"; }
     Mod+B hotkey-overlay-title="Open Browser: firefox" { spawn-sh "firefox"; }
     Mod+Alt+B hotkey-overlay-title="Open Secondary Browser: chromium" { spawn-sh "chromium --enable-features=TouchpadOverscrollHistoryNavigation"; }
     Mod+Shift+B hotkey-overlay-title="Open Private Window: firefox" { spawn-sh "firefox --private-window" ;}
@@ -187,4 +186,7 @@ binds {
     // Application Restarts
     Mod+Alt+W    { spawn "sh" "-c" "pgrep -x waybar >/dev/null && killall waybar || waybar &"; }
     Ctrl+Shift+B { spawn-sh "fish -c \"pkill -x waybar; waybar &\""; }
+    
+    //screenmirror
+     Mod+Ctrl+M { spawn "sh" "-c" "$HOME/.config/niri/scripts/wl-mirror-menu"; }
 }

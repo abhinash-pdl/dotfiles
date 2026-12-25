@@ -1,0 +1,199 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+have_py=0
+if command -v python3 >/dev/null 2>&1; then
+  have_py=1
+fi
+
+runtime_dir="${XDG_RUNTIME_DIR:-/tmp}"
+ctl_fifo="$runtime_dir/wl-mirror-menu.ctl"
+keeper_pidfile="$runtime_dir/wl-mirror-menu.ctl.pid"
+
+cache_file="${XDG_CACHE_HOME:-$HOME/.cache}/wl-mirror-menu-icons"
+
+find_icon() {
+  for name in "$@"; do
+    p=$(find /usr/share/icons -name "${name}.*" \( -path "*scalable*" -o -path "*48*" -o -path "*32*" -o -path "*24*" \) 2>/dev/null | head -n1 || true)
+    if [ -n "${p:-}" ]; then
+      printf '%s' "$p"
+      return 0
+    fi
+  done
+  printf ''
+}
+
+if [ ! -f "$cache_file" ] || [ "$0" -nt "$cache_file" ]; then
+  mkdir -p "$(dirname "$cache_file")"
+  icon_whole=$(find_icon "video-display" "display" "preferences-desktop-display")
+  icon_region=$(find_icon "edit-select-rectangular" "select-rectangular" "zoom-select")
+  icon_nocursor=$(find_icon "input-mouse" "preferences-desktop-peripherals" "mouse")
+  icon_freeze=$(find_icon "media-playback-pause" "system-lock-screen" "changes-prevent")
+  icon_stop=$(find_icon "process-stop" "media-playback-stop" "window-close")
+  cat > "$cache_file" <<CACHE
+icon_whole='$icon_whole'
+icon_region='$icon_region'
+icon_nocursor='$icon_nocursor'
+icon_freeze='$icon_freeze'
+icon_stop='$icon_stop'
+CACHE
+fi
+
+source "$cache_file"
+
+format_item() {
+  local icon="$1"
+  local label="$2"
+  if [ -n "$icon" ]; then
+    printf 'img:%s:text:%s\n' "$icon" "$label"
+  else
+    printf '%s\n' "$label"
+  fi
+}
+
+first_external_output() {
+  if [ "$have_py" -eq 1 ]; then
+    niri msg -j outputs 2>/dev/null | python3 -c '
+import sys, json
+try:
+    names = list(json.load(sys.stdin).keys())
+except Exception:
+    names = []
+for prefix in ("HDMI", "DP-"):
+    for n in names:
+        if n.startswith(prefix):
+            print(n)
+            raise SystemExit
+for n in names:
+    if n != "eDP-1":
+        print(n)
+        break
+' 2>/dev/null || true
+  fi
+}
+
+stop_mirror() {
+  pkill -CONT -x wl-mirror 2>/dev/null || true
+  pkill -x wl-mirror 2>/dev/null || true
+  if [ -f "$keeper_pidfile" ]; then
+    kill "$(cat "$keeper_pidfile" 2>/dev/null || true)" 2>/dev/null || true
+    rm -f "$keeper_pidfile"
+  fi
+  rm -f "$ctl_fifo"
+}
+
+toggle_freeze_wl_mirror() {
+  pgrep -x wl-mirror >/dev/null 2>&1 || return 0
+  [ -p "$ctl_fifo" ] || return 0
+  timeout 2 bash -c 'printf "%s\n" "--toggle-freeze" >> "$1"' _ "$ctl_fifo" 2>/dev/null || true
+}
+
+start_mirror() {
+  stop_mirror
+  sleep 0.15
+  [ -p "$ctl_fifo" ] || mkfifo "$ctl_fifo"
+  WL_CTL_FIFO="$ctl_fifo" setsid -f bash -c '
+    tail -f /dev/null > "$WL_CTL_FIFO" &
+    printf "%s\n" "$!" > "$1"
+    shift
+    exec wl-mirror -S "$@" < "$WL_CTL_FIFO"
+  ' _ "$keeper_pidfile" "$@" >/dev/null 2>&1
+}
+
+watch_hdmi() {
+  local lock="$runtime_dir/wl-mirror-menu.watch.lock"
+  local interval="${WL_MIRROR_WATCH_INTERVAL:-2}"
+  local cur="" prev="" initialised=0
+  if command -v flock >/dev/null 2>&1; then
+    exec 9>"$lock"
+    flock -n 9 || exit 0
+  fi
+  while true; do
+    cur=$(first_external_output || true)
+    if [ "$initialised" -eq 0 ]; then
+      prev="$cur"
+      initialised=1
+    elif [ "$cur" != "$prev" ]; then
+      sleep "$interval"
+      cur=$(first_external_output || true)
+      if [ "$cur" != "$prev" ]; then
+        if [ -n "$cur" ]; then
+          start_mirror --fullscreen-output "$cur" eDP-1 || true
+          sleep 1
+          if ! pgrep -x wl-mirror >/dev/null 2>&1; then
+            notify-send -u critical "Mirror failed" "wl-mirror exited immediately (fullscreen on $cur)" 2>/dev/null || true
+          fi
+        else
+          stop_mirror || true
+        fi
+        prev="$cur"
+      fi
+    fi
+    sleep "$interval"
+  done
+}
+
+if [ "${1:-}" = "--watch-hdmi" ]; then
+  watch_hdmi
+  exit 0
+fi
+
+if command -v flock >/dev/null 2>&1; then
+  exec 8>"$runtime_dir/wl-mirror-menu.lock"
+  flock -n 8 || exit 0
+fi
+
+menu_input=""
+add_item() {
+  menu_input="${menu_input}$(format_item "$1" "$2")"$'\n'
+  menu_count=$((menu_count + 1))
+}
+menu_count=0
+external_out=$(first_external_output || true)
+add_item "$icon_whole" "Whole Screen (eDP-1)"
+add_item "$icon_region" "Region (slurp)"
+add_item "$icon_nocursor" "No Cursor (eDP-1)"
+if [ -n "${external_out:-}" ]; then
+  add_item "$icon_whole" "HDMI Fullscreen (eDP-1 → $external_out)"
+fi
+add_item "$icon_freeze" "Freeze / Unfreeze"
+add_item "$icon_stop" "Stop Mirror"
+
+menu_height=$((105 + menu_count * 54))
+if [ "$menu_height" -gt 500 ]; then
+  menu_height=500
+fi
+
+raw_choice=$(printf '%s' "$menu_input" | wofi --dmenu --allow-images --prompt 'Mirror' --width 400 --height "$menu_height" || true)
+[ -n "${raw_choice:-}" ] || exit 0
+choice="${raw_choice##*:text:}"
+[ -n "${choice:-}" ] || choice="$raw_choice"
+
+case "$choice" in
+  'Stop Mirror')
+    stop_mirror
+    ;;
+  'Freeze / Unfreeze')
+    toggle_freeze_wl_mirror
+    ;;
+  'Whole Screen'*)
+    start_mirror eDP-1
+    ;;
+  'Region'*)
+    region=$(slurp || true)
+    [ -n "${region:-}" ] || exit 0
+    start_mirror -r "$region" eDP-1
+    ;;
+  'No Cursor'*)
+    start_mirror --no-show-cursor eDP-1
+    ;;
+  'HDMI Fullscreen'*)
+    external_out=$(first_external_output || true)
+    [ -n "${external_out:-}" ] || exit 0
+    start_mirror --fullscreen-output "$external_out" eDP-1
+    sleep 1
+    if ! pgrep -x wl-mirror >/dev/null 2>&1; then
+      notify-send -u critical "Mirror failed" "wl-mirror exited immediately (fullscreen on $external_out)" 2>/dev/null || true
+    fi
+    ;;
+esac

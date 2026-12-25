@@ -1,5 +1,5 @@
 configuration {
-    terminal: "alacritty";
+    terminal: "foot";
 
     modes: "combi,keys";
 
@@ -12,20 +12,23 @@ configuration {
     display-keys: "keys";
     display-filebrowser: "filebrowser";
 
-    combi-modes: "window,drun";
-    combi-hide-mode-prefix: false;
-    combi-display-format: "<i>{mode}</i> {text}";
+    combi-modes: "drun";
+    combi-hide-mode-prefix: true;
+    combi-display-format: "{text}";
 
-    window-format: "<span fgalpha='65%'>[{w:-1}] </span><b>{c:-1}</b> <span weight='light' fgalpha='65%' size='small'>{t:-1}</span>";
+    window-format: "{c}  {t}";
     window-thumbnail: false;
 
     drun-url-launcher: "xdg-open";
-    drun-match-fields: "name,generic,exec,categories,keywords";
-    drun-display-format: "<b>{name}</b>[ <span weight='light' size='small'><i>({generic})</i></span>][ <span weight='light' fgalpha='65%' size='small'>{exec}</span>]";
-    drun-show-actions: true;
+    drun-match-fields: "name";
+    drun-display-format: "<b>{name}</b>  <span weight='light' fgalpha='65%' size='small'>{exec}</span>";
+    drun-show-actions: false;
+    drun-use-desktop-cache: true;
+    drun-reload-desktop-cache: false;
     drun {
         parse-user: true;
         parse-system: true;
+        scan-desktop: false;
     }
 
     run-command: "{cmd}";
@@ -42,12 +45,43 @@ configuration {
         delay:  0;
     }
 
-    matching: "normal";
-    font: "monospace 11";
-    show-icons: true;
+    inputchange {
+        action: "kb-row-first";
+    }
+
+    matching: "fuzzy";
+    sort: true;
+    sorting-method: "fzf";
+    disable-history: true;
+    hover-select: false;
+    steal-focus: true;
+    tokenize: false;
+    case-sensitive: false;
+
+    font: "sans-serif 11";
+    show-icons: false;
     scroll-method: 0;
     cycle: false;
-    fixed-num-lines: false;
+    fixed-num-lines: true;
+
+    ml-row-up: "";
+    ml-row-down: "";
+    kb-page-prev: "Page_Up,ScrollUp";
+    kb-page-next: "Page_Down,ScrollDown";
 }
 
 @theme "theme"
+
+window {
+    width: 420px;
+}
+
+mainbox {
+    width: 420px;
+}
+
+listview {
+    lines: 7;
+    scrollbar: true;
+}
+
