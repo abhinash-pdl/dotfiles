@@ -1,11 +1,20 @@
 ### To use this Hyprland Rice
 
 ```sh
-git clone https://github.com/Abinash161/Hyprland.git &&
-cd Hyprland	&&
+git clone https://github.com/abhinash-pdl/dotfiles.git &&
+cd dotfiles/Hyprland	&&
 cp -r .config/* ~/.config/
 hyprctl reload
 ```
+### To use this Niri Rice
+
+```sh
+git clone https://github.com/abhinash-pdl/dotfiles.git &&
+cd dotfiles/Niri	&&
+cp -r .config/* ~/.config/
+niri validate
+```
+
 #### If you want to use cava config
 ```sh
 #From Hyprland directory
@@ -37,10 +46,7 @@ cd cava-setup &&
 - `hyprlock`
 - `hypridle`
 - `network-manager-applet`
-- `noto-color-emoji`
-- `ttf-google-fonts-git`
-- `ttf-nerd-fonts`
-- `ttf-jetbrains-mono-nerd `
+- `rnetapplet`
 - `btop`
 - `hyprsunset`
 - `thunar-volman `
